@@ -1,0 +1,19 @@
+name: 功能建议（Feature Request）
+description: 提出新工坊想法、现有工坊增强或跨工坊工作流改进
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 希望解决的使用场景
+      description: 说明你在什么学习或科研场景下遇到什么不便
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+      description: 请确认该方案保持纯离线、零运行时依赖的原则
+    validations:
+      required: true

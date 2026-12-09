@@ -1,0 +1,18 @@
+{
+  "name": "raystudiohub",
+  "version": "3.1.0",
+  "private": true,
+  "description": "Zero-dependency offline interactive workshop suite with Android and HarmonyOS NEXT shells.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/serve-local.js",
+    "audit": "node studios/RayStudioHub/scripts/auditAll.js",
+    "bundle": "node scripts/build-mobile-bundle.js --target all",
+    "bundle:check": "node scripts/build-mobile-bundle.js --target all --check",
+    "dist:offline": "node scripts/package-offline-zip.js --zip",
+    "test": "node studios/RayStudioHub/scripts/auditAll.js && node --test tests/*.test.js"
+  }
+}

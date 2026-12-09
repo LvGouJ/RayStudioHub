@@ -42,16 +42,24 @@ function inventory() {
   return files;
 }
 
-function synchronize(target, check = false) {
-  if (!Object.hasOwn(TARGETS, target)) throw new Error('未知目标');
-  const files = inventory(); // Validate all inputs before touching the destination.
-  const destination = path.join(ROOT, TARGETS[target]);
-  // Never follow a pre-existing symlink into a different directory.
-  let current = ROOT;
-  for (const segment of TARGETS[target].split('/')) {
+function assertNoSymlinkSegments(baseDir, targetPath) {
+  const relative = path.relative(baseDir, targetPath);
+  if (relative.startsWith('..') || path.isAbsolute(relative)) {
+    if (fs.existsSync(targetPath) && fs.lstatSync(targetPath).isSymbolicLink()) throw new Error('目标目录不允许符号链接');
+    return;
+  }
+  let current = baseDir;
+  for (const segment of relative.split(path.sep).filter(Boolean)) {
     current = path.join(current, segment);
     if (fs.existsSync(current) && fs.lstatSync(current).isSymbolicLink()) throw new Error('目标目录不允许符号链接');
   }
+}
+
+function synchronize(target, check = false, customDestination = null) {
+  if (!Object.hasOwn(TARGETS, target)) throw new Error('未知目标');
+  const files = inventory(); // Validate all inputs before touching the destination.
+  const destination = customDestination ? path.resolve(customDestination) : path.join(ROOT, TARGETS[target]);
+  assertNoSymlinkSegments(ROOT, destination);
   if (check) {
     if (!fs.existsSync(destination)) throw new Error(target + ' bundle 不存在，请先同步');
     const actual = walk(destination);
@@ -78,14 +86,16 @@ function synchronize(target, check = false) {
 }
 
 function main(args) {
-  let target = 'all', check = false;
+  let target = 'all', check = false, outDir = null;
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--check') check = true;
     else if (args[i] === '--target') target = args[++i];
-    else throw new Error('用法：node scripts/build-mobile-bundle.js [--target all|android|harmonyos] [--check]');
+    else if (args[i] === '--out-dir') outDir = args[++i];
+    else throw new Error('用法：node scripts/build-mobile-bundle.js [--target all|android|harmonyos] [--check] [--out-dir <path>]');
   }
   if (target !== 'all' && !Object.hasOwn(TARGETS, target)) throw new Error('--target 仅支持 all、android、harmonyos');
-  for (const name of target === 'all' ? Object.keys(TARGETS) : [target]) synchronize(name, check);
+  if (outDir && target === 'all') throw new Error('--out-dir 必须搭配单个 --target（android 或 harmonyos）使用');
+  for (const name of target === 'all' ? Object.keys(TARGETS) : [target]) synchronize(name, check, outDir);
 }
 module.exports = { STUDIOS, TARGETS, inventory, synchronize };
 if (require.main === module) {

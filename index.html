@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="RayStudioHub 零依赖纯离线交互工坊套件入口。">
+  <title>RayStudioHub · 本地启动入口</title>
+  <style>
+    :root {
+      --paper: #f4f1ea;
+      --card: #faf8f2;
+      --ink: #272c2b;
+      --muted: #696c65;
+      --line: #d8d8cd;
+      --green: #3a5148;
+      --mono: Consolas, "SFMono-Regular", monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #141816;
+        --card: #1b221e;
+        --ink: #e9ece5;
+        --muted: #9ea59a;
+        --line: #2d3732;
+        --green: #76b895;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 20px 64px;
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    main { max-width: 920px; margin: 0 auto; }
+    .eyebrow { font: 12px var(--mono); letter-spacing: 2px; color: var(--muted); margin: 0 0 12px; }
+    h1 { font-family: "Songti SC", SimSun, Georgia, serif; font-size: clamp(32px, 5vw, 52px); font-weight: 500; margin: 0 0 14px; line-height: 1.25; }
+    .lead { color: var(--muted); margin: 0 0 28px; max-width: 68ch; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px; }
+    .btn-primary, .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 6px;
+      text-decoration: none; font-size: 15px; border: 1px solid var(--green);
+    }
+    .btn-primary { background: var(--green); color: var(--paper); font-weight: 600; }
+    .btn-secondary { color: var(--ink); border-color: var(--line); background: var(--card); }
+    .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 36px; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
+    .panel h2 { font-size: 18px; margin: 0 0 10px; font-weight: 600; }
+    .panel p, .panel li { font-size: 14px; color: var(--muted); margin: 6px 0; }
+    code { font-family: var(--mono); font-size: 13px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); }
+    .studio-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; padding: 0; list-style: none; margin: 16px 0 0; }
+    .studio-list a {
+      display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px;
+      background: var(--card); text-decoration: none; color: inherit;
+    }
+    .studio-list a:hover { border-color: var(--green); }
+    .studio-list strong { display: block; font-size: 15px; }
+    .studio-list span { font-size: 13px; color: var(--muted); }
+    .note { margin-top: 28px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">RAYSTUDIOHUB · OFFLINE SUITE ENTRY</p>
+    <h1>打开离线交互工坊</h1>
+    <p class="lead">八间零依赖交互工坊与统一总门户。无需联网、无需构建步骤，所有数据仅保存在当前设备本地。</p>
+
+    <div class="cta-row">
+      <a class="btn-primary" href="studios/RayStudioHub/index.html">进入 RayStudioHub 总门户 →</a>
+      <a class="btn-secondary" href="README.md">查看完整使用说明</a>
+    </div>
+
+    <section class="modes" aria-label="两种桌面运行方式">
+      <article class="panel">
+        <h2>方式 A：直接双击打开（零依赖）</h2>
+        <p>直接点击上方按钮进入总门户，或收藏 <code>studios/RayStudioHub/index.html</code>。</p>
+        <p><strong>适用说明：</strong>在 <code>file://</code> 模式下，各工坊可独立保存与导出自身数据，但部分浏览器会隔离不同页面之间的 <code>localStorage</code>。</p>
+      </article>
+      <article class="panel">
+        <h2>方式 B：本机同源模式（推荐日常使用）</h2>
+        <p>需要本机安装 Node.js 22+。在仓库根目录运行：</p>
+        <p><code>node scripts/serve-local.js</code></p>
+        <p>随后在浏览器打开 <code>127.0.0.1:4173</code>，即可让全部 9 个页面共享同源存储，启用首页进度汇总与全站档案备份恢复。</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="direct-title">
+      <h2 id="direct-title" style="font-size:18px;margin:0">直达八间工坊</h2>
+      <ul class="studio-list">
+        <li><a href="studios/MathAtelier/index.html"><strong>MathAtelier</strong><span>考研数学 · 线性代数/微积分/刷题</span></a></li>
+        <li><a href="studios/ProsodyStudio/index.html"><strong>ProsodyStudio</strong><span>英语口语 · 共振峰/连读/复习卡片</span></a></li>
+        <li><a href="studios/SciFigLab/index.html"><strong>SciFigLab</strong><span>科研作图 · 安全调色/色盲校样</span></a></li>
+        <li><a href="studios/AlgoTheater/index.html"><strong>AlgoTheater</strong><span>算法建模 · 寻路/TSP/动态规划</span></a></li>
+        <li><a href="studios/FocusSanctuary/index.html"><strong>FocusSanctuary</strong><span>沉浸专注 · 禅模式/目标/热力图</span></a></li>
+        <li><a href="studios/StatLab/index.html"><strong>StatLab</strong><span>数理统计 · 分布/假设检验/回归</span></a></li>
+        <li><a href="studios/SignalForge/index.html"><strong>SignalForge</strong><span>信号频谱 · 傅里叶本轮/FFT/滤波</span></a></li>
+        <li><a href="studios/PaperCraft/index.html"><strong>PaperCraft</strong><span>学术写作 · AI 扫描/Diff 精简</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">提示：从 <code>file://</code> 切换到 <code>127.0.0.1:4173</code> 或移动端壳时，浏览器不会自动迁移旧存储；请在原入口导出档案或记录后重新导入。</p>
+  </main>
+</body>
+</html>

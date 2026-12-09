@@ -1,0 +1,48 @@
+name: 问题反馈（Bug Report）
+description: 报告功能异常、离线资源错误、导出失败或移动端壳兼容性问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 运行环境 / 入口方式
+      options:
+        - 桌面浏览器（file:// 直接打开）
+        - 桌面浏览器（node scripts/serve-local.js 同源模式）
+        - Android 原生壳 APK
+        - 纯血鸿蒙 NEXT 原生壳
+        - 构建 / 审计脚本（CLI）
+    validations:
+      required: true
+  - type: dropdown
+    id: studio
+    attributes:
+      label: 涉及工坊或模块
+      options:
+        - RayStudioHub 总门户
+        - MathAtelier
+        - ProsodyStudio
+        - SciFigLab
+        - AlgoTheater
+        - FocusSanctuary
+        - StatLab
+        - SignalForge
+        - PaperCraft
+        - 移动端壳 / 构建脚本
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 系统与版本信息
+      placeholder: 例如：Windows 11 / Edge 130、Android 14、Node.js v22.11.0
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤与现象
+      description: 请描述操作步骤、预期结果与实际表现（如涉及备份 JSON，请先删除个人数据）
+    validations:
+      required: true

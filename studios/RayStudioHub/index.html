@@ -9,6 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
   <script defer src="src/catalog.js"></script>
+  <script defer src="src/backup.js"></script>
   <script defer src="src/emblems.js"></script>
   <script defer src="src/hub.js"></script>
 </head>
@@ -21,19 +22,46 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy"><p class="eyebrow">THE PERSONAL OFFLINE COLLECTION</p><h1 id="hero-title">好奇心，<br>各有<span class="serif-emphasis">去处。</span></h1><p class="intro">从一个公式，到一段成文。<br>八间独立工坊，留一处安静思考的地方。</p><a class="hero-link" href="#studios">探索我的工坊 <span aria-hidden="true">＋</span></a></div>
       <div class="collection-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="art-axis"></div><span class="art-center">R</span><span class="art-label label-math">逻辑</span><span class="art-label label-voice">表达</span><span class="art-label label-focus">心流</span><span class="art-caption">A SPACE FOR EVERY KIND OF THINKING</span></div>
-      <div class="hero-foot"><span><span class="local-dot" aria-hidden="true"></span> 本地优先 · 无需联网</span><span id="local-summary" class="local-summary">本地离线 · 独立运行</span></div>
+      <div class="hero-foot">
+        <span class="hero-env"><span class="local-dot" aria-hidden="true"></span> 本地优先 · 无需联网 <span id="env-mode-badge" class="env-mode-badge">离线模式</span></span>
+        <span class="hero-summary-wrap"><span id="local-summary" class="local-summary">本地离线 · 独立运行</span><button id="refresh-summary" class="summary-refresh" type="button" title="刷新各工坊本地进度摘要" aria-label="刷新进度摘要">↻</button></span>
+      </div>
     </section>
     <section id="studios" class="collection" aria-labelledby="collection-title">
-      <div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2 id="collection-title">工坊索引 <span class="heading-count">/ 08</span></h2></div><p>选择一种思考方式，开始今天的探索。</p></div>
-      <div class="toolbar"><div id="tag-filters" class="tag-filters" role="group" aria-label="按领域筛选"></div><label class="search-field"><span aria-hidden="true">⌕</span><input id="studio-search" type="search" placeholder="搜索工坊、模块…" aria-label="搜索工坊、标签或模块"><kbd>/</kbd></label></div>
+      <div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2 id="collection-title">工坊索引 <span class="heading-count">/ 08</span></h2></div><p>支持关键词与场景别名搜索（如「番茄钟」「复习」「贝叶斯」），点击星标可固定常用工坊。</p></div>
+      <div class="toolbar"><div id="tag-filters" class="tag-filters" role="group" aria-label="按领域筛选"></div><label class="search-field"><span aria-hidden="true">⌕</span><input id="studio-search" type="search" placeholder="搜索工坊、模块或任务…" aria-label="搜索工坊、标签、模块或任务"><kbd>/</kbd></label></div>
+      <div id="quick-dock" class="quick-dock" hidden aria-label="最近使用与收藏"></div>
       <p id="result-status" class="sr-only" role="status" aria-live="polite"></p>
       <div id="studio-grid" class="studio-grid"></div>
       <div id="empty-state" class="empty-state" hidden><h3>还没有找到这间工坊</h3><p>试试其他关键词，或回到全部工坊。</p><button id="clear-filters" class="outline-button" type="button">重置筛选</button></div>
       <noscript><p>请启用 JavaScript 以显示动态工坊索引。直接访问：<a href="../MathAtelier/index.html">MathAtelier</a>、<a href="../ProsodyStudio/index.html">ProsodyStudio</a>、<a href="../SciFigLab/index.html">SciFigLab</a>、<a href="../AlgoTheater/index.html">AlgoTheater</a>、<a href="../FocusSanctuary/index.html">FocusSanctuary</a>、<a href="../StatLab/index.html">StatLab</a>、<a href="../SignalForge/index.html">SignalForge</a>、<a href="../PaperCraft/index.html">PaperCraft</a>。</p></noscript>
     </section>
-    <section id="audit" class="audit-panel" aria-labelledby="audit-title"><div class="audit-copy"><p class="eyebrow">KEEP THE WORKSHOPS IN SHAPE</p><h2 id="audit-title">让每一间工坊，<br>保持好状态。</h2><p>一个命令，检查九个项目的语法、离线资源与测试。<br>在 RayStudioHub 目录打开终端后运行。</p><span class="audit-note">手动体检 · 当前页面未运行检查</span><div class="suite-backup"><div class="backup-actions"><button id="export-suite-backup" class="outline-button" type="button">导出全站档案 JSON</button><button id="import-suite-backup" class="outline-button" type="button">恢复全站档案</button><input id="import-suite-file" type="file" accept=".json,application/json" hidden></div><span id="backup-status" class="backup-status" role="status"></span></div></div><div class="terminal"><div class="terminal-bar"><span>本地终端</span><span>NODE.JS</span></div><div class="terminal-body"><span class="terminal-comment"># 全站体检 / 9 projects</span><div class="command-row"><code id="audit-command">node scripts/auditAll.js</code><button id="copy-command" type="button" aria-label="复制体检命令">复制</button></div><div class="check-list"><span>01 <b>JavaScript 语法</b><small>node --check</small></span><span>02 <b>离线资源完整性</b><small>本地引用 / 无外部依赖</small></span><span>03 <b>项目测试套件</b><small>node --test</small></span></div><p id="copy-status" role="status">全部通过时返回退出码 0；详细结果见终端。</p></div></div></section>
+    <section id="audit" class="audit-panel" aria-labelledby="audit-title"><div class="audit-copy"><p class="eyebrow">KEEP THE WORKSHOPS IN SHAPE</p><h2 id="audit-title">让每一间工坊，<br>保持好状态。</h2><p>一个命令，检查九个项目的语法、离线资源与测试。<br>需跨工坊汇总进度与全站档案时，请在根目录运行本机同源服务 <code>node scripts/serve-local.js</code>。</p><span class="audit-note">手动体检 · 备份覆盖 4 座含本地记录工坊 + 门户偏好（共 8 项键）</span><div class="suite-backup"><div class="backup-actions"><button id="export-suite-backup" class="outline-button" type="button">导出全站档案 JSON</button><button id="import-suite-backup" class="outline-button" type="button">恢复全站档案</button><button id="open-digest" class="outline-button" type="button">生成学习摘要 MD</button><input id="import-suite-file" type="file" accept=".json,application/json" hidden></div><span id="backup-status" class="backup-status" role="status"></span></div></div><div class="terminal"><div class="terminal-bar"><span>本地终端</span><span>NODE.JS</span></div><div class="terminal-body"><span class="terminal-comment"># 全站体检 / 9 projects · 同源服务 / 127.0.0.1:4173</span><div class="command-row"><code id="audit-command">node scripts/auditAll.js</code><button id="copy-command" type="button" aria-label="复制体检命令">复制</button></div><div class="check-list"><span>01 <b>JavaScript 语法</b><small>node --check</small></span><span>02 <b>离线资源完整性</b><small>本地引用 / 无外部依赖</small></span><span>03 <b>项目测试套件</b><small>node --test</small></span></div><p id="copy-status" role="status">全部通过时返回退出码 0；详细结果见终端。</p></div></div></section>
   </main>
   <footer class="wrap footer"><span class="footer-brand">RayStudioHub <span>个人离线工坊</span></span><span>在本地，把想法慢慢做出来。</span><a href="#">回到顶部</a></footer>
   <dialog id="shortcut-drawer" aria-labelledby="shortcut-title"><div class="drawer-head"><p class="eyebrow">A LITTLE LESS CLICKING</p><button id="close-shortcuts" class="text-button" type="button" aria-label="关闭快捷键">关闭 ×</button></div><h2 id="shortcut-title">用键盘，轻松抵达。</h2><p class="drawer-description">以下快捷键仅在门户生效，输入文字时暂停导航快捷键。</p><dl id="shortcut-list"></dl><p class="drawer-note">进入工坊后，请查看各工坊自己的快捷键说明。</p></dialog>
+  <dialog id="backup-dialog" aria-labelledby="backup-dialog-title">
+    <div class="drawer-head"><p class="eyebrow">ARCHIVE PREFLIGHT &amp; FALLBACK</p><button id="close-backup-dialog" class="text-button" type="button" aria-label="关闭档案弹窗">关闭 ×</button></div>
+    <h2 id="backup-dialog-title">全站档案</h2>
+    <p id="backup-dialog-desc" class="drawer-description"></p>
+    <ul id="backup-dialog-list" class="backup-preview-list"></ul>
+    <textarea id="backup-json-preview" class="dialog-textarea" rows="8" readonly hidden aria-label="全站档案 JSON 文本"></textarea>
+    <div class="dialog-actions">
+      <button id="confirm-backup-action" class="outline-button primary-action" type="button">确认</button>
+      <button id="cancel-backup-action" class="outline-button" type="button">取消</button>
+    </div>
+  </dialog>
+  <dialog id="digest-dialog" aria-labelledby="digest-dialog-title">
+    <div class="drawer-head"><p class="eyebrow">STUDY DIGEST → PAPERCRAFT</p><button id="close-digest-dialog" class="text-button" type="button" aria-label="关闭学习摘要">关闭 ×</button></div>
+    <h2 id="digest-dialog-title">今日学习摘要（Markdown）</h2>
+    <p class="drawer-description">已汇总当前浏览器可读取的工坊记录，未读到数据时保留「不可用」标注。可直接复制或粘贴至 PaperCraft 继续整理。</p>
+    <textarea id="digest-markdown-text" class="dialog-textarea" rows="12" readonly aria-label="学习摘要 Markdown 文本"></textarea>
+    <p id="digest-dialog-status" class="backup-status" role="status"></p>
+    <div class="dialog-actions">
+      <button id="copy-digest-md" class="outline-button primary-action" type="button">复制 Markdown</button>
+      <button id="download-digest-md" class="outline-button" type="button">下载 .md</button>
+      <a class="outline-button" href="../PaperCraft/index.html">前往 PaperCraft →</a>
+    </div>
+  </dialog>
 </body>
 </html>

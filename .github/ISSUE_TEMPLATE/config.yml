@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 安全漏洞私密报告
+    url: https://github.com/LvGouJ/RayStudioHub/security/advisories/new
+    about: 如发现路径穿越、权限绕过或本地隐私风险，请勿公开细节，通过此处私密提交
