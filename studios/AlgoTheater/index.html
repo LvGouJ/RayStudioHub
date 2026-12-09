@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlgoTheater · 算法与智能优化交互剧场</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="src/ui/canvasUtils.js"></script>
+  <script defer src="src/algo/pathfinding.js"></script>
+  <script defer src="src/algo/tsp.js"></script>
+  <script defer src="src/algo/sorting.js"></script>
+  <script defer src="src/algo/dp.js"></script>
+  <script defer src="src/labs/pathLab.js"></script>
+  <script defer src="src/labs/tspLab.js"></script>
+  <script defer src="src/labs/sortLab.js"></script>
+  <script defer src="src/labs/dpLab.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+<div class="shell">
+  <header><a class="brand" href="index.html"><span class="brand-icon">⌘</span> AlgoTheater <span class="brand-cn">算法交互剧场</span></a><div class="header-right"><a class="portal-link" href="../RayStudioHub/index.html">← 工坊总门户</a><span class="offline"><i></i> 本地演算 · 离线可用</span></div></header>
+  <div class="intro"><div><p class="eyebrow">探索 / 实验 / 理解</p><h1>让算法的每一步，<span>被看见。</span></h1><p class="subtitle">从一条最短路径，到一次全局寻优。亲手改变条件，观察智能如何涌现。</p></div><div class="orbit" aria-hidden="true"><span>ƒ</span><i></i><b></b></div></div>
+  <nav role="tablist" aria-label="算法工坊">
+    <button id="tab-1" role="tab" aria-controls="lab-1" aria-selected="true"><small>01</small> 权重地形寻路 <span>路径搜索</span></button>
+    <button id="tab-2" role="tab" aria-controls="lab-2" aria-selected="false"><small>02</small> 旅行商寻优 <span>智能优化</span></button>
+    <button id="tab-3" role="tab" aria-controls="lab-3" aria-selected="false"><small>03</small> 排序视听竞速 <span>双轨对照</span></button>
+    <button id="tab-4" role="tab" aria-controls="lab-4" aria-selected="false"><small>04</small> 动态规划透视 <span>状态转移</span></button>
+  </nav>
+  <main>
+    <section id="lab-1" role="tabpanel" aria-labelledby="tab-1">
+      <div class="lab-heading"><div><p class="eyebrow">工坊 01 / PATHFINDING</p><h2>在代价之间，找到最优路线</h2></div><span class="badge">网格实验场</span></div>
+      <div class="workspace"><div class="stage"><div class="stage-bar"><span>地形编辑器</span><div class="legend"><span class="cyan">● 起点</span><span class="rose">● 终点</span><span class="gold">■ 泥地 ×4</span><span>■ 障碍</span></div></div><canvas id="path-canvas" aria-label="寻路网格：按住绘制地形，拖动起点或终点"></canvas><p class="canvas-hint">按住并拖动绘制地形 · 拖动圆形节点改变起终点</p></div>
+      <aside><label>搜索算法<select id="path-algorithm"><option value="astarManhattan">A* · 曼哈顿距离</option><option value="astarEuclidean">A* · 欧氏距离</option><option value="dijkstra">Dijkstra · 一致代价</option><option value="greedy">贪心最佳优先</option><option value="bfs">BFS · 广度优先</option></select></label><label>地形画笔<select id="path-brush"><option value="wall">障碍 · 不可通过</option><option value="mud">泥地 · 代价 4</option><option value="erase">橡皮 · 代价 1</option></select></label><div class="button-row"><button id="path-maze">生成迷宫</button><button id="path-clear">清空地形</button></div><button id="path-bench">四算法同图对比</button><div id="path-bench-table" class="bench-table" hidden></div><div class="metrics"><div><span>已访问节点</span><strong id="path-visited">0</strong></div><div><span>路径总代价</span><strong id="path-cost">—</strong></div></div><p class="note">A* 在启发式指引下搜索；Dijkstra 保证最小代价。BFS 优化步数，贪心优先接近终点，不保证最小代价。</p><p class="status" id="path-status" aria-live="polite">准备就绪，开始探索。</p></aside></div>
+    </section>
+    <section id="lab-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+      <div class="lab-heading"><div><p class="eyebrow">工坊 02 / OPTIMIZATION</p><h2>让一条巡回路线，不断进化</h2></div><span class="badge">旅行商问题 · TSP</span></div>
+      <div class="workspace"><div class="stage"><div class="stage-bar"><span>城市与最优巡回路线</span><span class="legend cyan">● 点击添加 / 点击已有城市移除</span></div><canvas id="tsp-canvas" aria-label="旅行商城市编辑画布"></canvas><p class="canvas-hint">以画布归一化坐标计算距离 · 路线始终回到出发城市</p></div><aside><label>优化策略<select id="tsp-algorithm"><option value="sa">模拟退火 · 2-opt 邻域</option><option value="ga">遗传算法 · OX 交叉</option><option value="race">SA vs GA 同图竞速</option></select></label><label>城市预设<select id="tsp-preset"><option value="random">随机 24 城</option><option value="circle">环形 24 城</option><option value="clusters">簇状 24 城</option></select></label><button id="tsp-generate">重新生成城市</button><div class="metrics"><div><span>最优巡回距离</span><strong id="tsp-distance">—</strong></div><div><span>迭代次数</span><strong id="tsp-iteration">0</strong></div></div><div class="chart-title">收敛轨迹 <span>越低越好</span></div><canvas id="tsp-chart" aria-label="最优距离收敛曲线"></canvas><p class="note" id="tsp-note">退火以指数降温逐渐减少劣解接受率，保留历史最优路线。</p><p class="status" id="tsp-status" aria-live="polite">准备就绪。</p></aside></div>
+    </section>
+    <section id="lab-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+      <div class="lab-heading"><div><p class="eyebrow">工坊 03 / SORTING RACE</p><h2>同一组数据，两种解题节奏</h2></div><span class="badge">逐操作公平竞速</span></div>
+      <div class="sort-settings"><label>数据分布<select id="sort-distribution"><option value="random">随机分布</option><option value="nearly">近乎有序</option><option value="reversed">完全逆序</option><option value="few">少量重复值</option></select></label><label>数据规模<select id="sort-size"><option>32</option><option selected>48</option><option>80</option></select></label><button id="sort-generate">重新生成数据</button><button id="sort-audio" aria-pressed="false">♫ 声音：关闭</button></div>
+      <div class="race"><article class="stage"><div class="stage-bar"><label>跑道 A <select id="sort-left"></select></label><span class="cyan">● 青色跑道</span></div><canvas id="sort-canvas-left" aria-label="左侧排序动画"></canvas><div id="sort-metrics-left" class="race-metrics"></div></article><article class="stage"><div class="stage-bar"><label>跑道 B <select id="sort-right"></select></label><span class="gold">● 金色跑道</span></div><canvas id="sort-canvas-right" aria-label="右侧排序动画"></canvas><div id="sort-metrics-right" class="race-metrics"></div></article></div><p class="note">每次单步，两侧各执行一个比较、交换或写入操作。交换计作两次写入；计数用于观察操作量，不代表实际运行时间。</p><p class="status" id="sort-status" aria-live="polite">相同输入已就位。</p>
+    </section>
+    <section id="lab-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+      <div class="lab-heading"><div><p class="eyebrow">工坊 04 / DYNAMIC PROGRAMMING</p><h2>把大问题，拆进一张状态表</h2></div><span class="badge">依赖 · 填表 · 回溯</span></div>
+      <div class="workspace"><div class="stage"><div class="stage-bar"><span>状态转移透视镜</span><div class="legend"><span class="gold">■ 当前</span><span class="cyan">■ 依赖</span><span class="green">■ 回溯</span></div></div><canvas id="dp-canvas" aria-label="动态规划状态表和依赖箭头"></canvas><p class="canvas-hint" id="dp-formula">dp[i][c] = max(dp[i−1][c], dp[i−1][c−wᵢ] + vᵢ)</p></div><aside><label>问题模型<select id="dp-mode"><option value="knapsack">0-1 背包</option><option value="edit">编辑距离</option><option value="lcs">最长公共子序列 LCS</option></select></label><label>快速预设<select id="dp-preset"><option value="default">默认示例</option><option value="dense">紧凑高价值背包 / 基因比对</option><option value="tight">极限容量 / 相似拼写</option></select></label><div id="dp-bag-inputs"><label>物品重量（逗号分隔）<input id="dp-weights" value="2,3,4,5"></label><label>物品价值（逗号分隔）<input id="dp-values" value="3,4,5,8"></label><label>背包容量（0–20）<input id="dp-capacity" type="number" min="0" max="20" value="9"></label></div><div id="dp-string-inputs" hidden><label>字符串 A（最多 16 字符）<input id="dp-a" maxlength="16" value="ALGORITHM"></label><label>字符串 B（最多 16 字符）<input id="dp-b" maxlength="16" value="RHYTHM"></label></div><div class="button-row"><button id="dp-apply">应用输入并重置</button><button id="dp-back">← 上一步</button></div><div class="metrics"><div><span>最优值</span><strong id="dp-value">—</strong></div><div><span>已填状态</span><strong id="dp-count">0</strong></div></div><p class="note" id="dp-result">逐格计算后，绿色路径展示最优解的回溯过程。</p><p class="status" id="dp-status" aria-live="polite">准备就绪。</p></aside></div>
+    </section>
+    <div class="transport"><div class="transport-actions"><button class="primary" id="play">▶ 开始演算</button><button id="step">单步 →</button><button id="reset">↺ 重置</button></div><label class="speed">演算速度 <input id="speed" type="range" min="1" max="10" value="5"><span id="speed-label">5×</span></label><span class="keyboard"><kbd>Space</kbd> 播放 / 暂停 <kbd>R</kbd> 重置</span></div>
+  </main><footer><span>ALGOTHEATER <span class="footer-dot">/</span> 算法与智能优化交互剧场</span><span>按 <kbd>1</kbd> – <kbd>4</kbd> 切换工坊 · 每一步都有迹可循</span></footer>
+</div><div id="toast" role="status" aria-live="polite" hidden></div>
+</body></html>

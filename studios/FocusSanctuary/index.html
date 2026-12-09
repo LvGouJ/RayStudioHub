@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F1412">
+  <title>FocusSanctuary · 声景专注与进度舱</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="src/ui/canvasUtils.js"></script>
+  <script defer src="src/audio/soundscape.js"></script>
+  <script defer src="src/core/timer.js"></script>
+  <script defer src="src/core/tracker.js"></script>
+  <script defer src="src/labs/soundLab.js"></script>
+  <script defer src="src/labs/trackerLab.js"></script>
+  <script defer src="src/labs/timerLab.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <svg class="svg-library" aria-hidden="true"><defs>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M19 4C9 2 3 7 5 14c2 7 12 6 14-10Z"/><path d="m5 20 10-11M9 15l-1-5m3 3 5 1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4m4-8v12m4-15v18m4-15v12m4-8v4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h17M8 15v-4m5 4V7m5 8v-6"/></symbol>
+    <symbol id="i-rain" viewBox="0 0 24 24"><path d="M6 14a4 4 0 0 1 0-8 6 6 0 0 1 11 1 3.5 3.5 0 0 1 1 7M7 17l-1 3m6-3-1 3m6-3-1 3"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M13 3c2 6-4 6-1 10 2-1 3-3 3-4 9 9 2 14-3 12C2 19 4 11 8 8c-1 4 2 5 2 5-2-5 2-5 3-10Z"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h12c5 0 4-6 1-5M3 12h16c4 0 3 6 0 5M3 16h7c4 0 3 6 0 4"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h4v8H5a1 1 0 0 1-1-1Zm16 0h-4v8h3a1 1 0 0 0 1-1Z"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="m11 4-5 4H3v8h3l5 4ZM15 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 9a8 8 0 1 1 0 6M4 4v5h5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v13h5"/></symbol>
+  </defs></svg>
+  <header class="app-header">
+    <a class="brand" href="#" aria-label="FocusSanctuary 首页"><span class="brand-mark"><svg><use href="#i-leaf"/></svg></span><span>Focus<span class="brand-light">Sanctuary</span><small>声景专注与进度舱</small></span></a>
+    <nav class="tabs" role="tablist" aria-label="工作舱">
+      <button id="tab-1" class="tab active" role="tab" aria-controls="lab-1" aria-selected="true" tabindex="0"><svg><use href="#i-clock"/></svg>专注舱<kbd>1</kbd></button>
+      <button id="tab-2" class="tab" role="tab" aria-controls="lab-2" aria-selected="false" tabindex="-1"><svg><use href="#i-sound"/></svg>声景舱<kbd>2</kbd></button>
+      <button id="tab-3" class="tab" role="tab" aria-controls="lab-3" aria-selected="false" tabindex="-1"><svg><use href="#i-chart"/></svg>进度舱<kbd>3</kbd></button>
+    </nav>
+    <div class="header-right"><a class="portal-link" href="../RayStudioHub/index.html">← 工坊总门户</a><button id="zen-toggle" class="zen-toggle" type="button" aria-pressed="false" title="沉浸禅模式 (Z)">禅模式 <kbd>Z</kbd></button><span class="local-indicator"><i></i><span id="storage-status">本地保存 · 离线可用</span></span><span class="avatar">R</span></div>
+  </header>
+  <main>
+    <div class="page-heading"><div><div class="eyebrow"><span></span>你的私人专注角落</div><h1 id="page-title">把注意力，留给此刻<span>。</span></h1><p id="page-description">关掉外界的喧嚣，让每一次投入都有回响。</p></div><div class="date-block"><svg><use href="#i-leaf"/></svg><span id="today-date"></span><small>慢慢来，也在向前。</small></div></div>
+
+    <section id="lab-1" role="tabpanel" aria-labelledby="tab-1">
+      <div class="focus-grid">
+        <article class="card timer-card">
+          <div class="card-heading"><h2><svg><use href="#i-clock"/></svg>此刻，专注一件事</h2><span id="timer-status" class="status-pill">准备就绪</span></div>
+          <div class="segmented" aria-label="计时模式"><button id="mode-pomodoro" class="selected" aria-pressed="true">番茄钟</button><button id="mode-flowtime" aria-pressed="false">心流计时</button></div>
+          <div id="pomodoro-options" class="duration-options"><button data-preset="25" class="selected">25 / 5</button><button data-preset="50">50 / 10</button><button data-preset="custom">自定义</button></div>
+          <div id="custom-options" class="custom-options" hidden><label>专注 <input id="custom-focus" type="number" value="25" min="1" max="240"> 分</label><label>休息 <input id="custom-break" type="number" value="5" min="1" max="60"> 分</label><button id="apply-custom" class="text-button">应用</button></div>
+          <div class="timer-stage"><canvas id="timer-canvas" aria-hidden="true"></canvas><div class="timer-face"><span id="timer-phase">专注时间</span><div id="timer-clock" role="timer" aria-label="剩余时间">25:00</div><span id="timer-caption"><span class="tiny-leaf">✦</span> 一次专注，一点进步</span></div></div>
+          <div class="subject-picker" aria-label="学习科目"><button data-subject="考研数学" class="selected"><i class="subject-dot math"></i>考研数学</button><button data-subject="英语口语"><i class="subject-dot english"></i>英语口语</button><button data-subject="科研写作"><i class="subject-dot writing"></i>科研写作</button><button data-subject="算法训练"><i class="subject-dot code"></i>算法训练</button></div>
+          <div class="active-task"><span>当前任务</span><select id="active-task" aria-label="选择当前任务"><option value="">自由专注</option></select></div>
+          <div class="timer-actions"><button id="timer-reset" class="icon-button" title="重置计时 (R)" aria-label="重置计时"><svg><use href="#i-reset"/></svg></button><button id="timer-start" class="primary-button"><span id="play-icon">▶</span><span id="start-label">开始专注</span><kbd>Space</kbd></button><button id="timer-finish" class="secondary-button" hidden>结束并休息</button><button id="timer-sound" class="icon-button" title="切换声景 (M)" aria-label="开启声景" aria-pressed="false"><svg><use href="#i-volume"/></svg></button></div>
+          <div class="timer-foot"><span><i class="live-dot"></i>给大脑一点留白，专注自然发生</span><span>已完成 <b id="interval-count">0</b> 轮</span></div>
+        </article>
+        <aside class="focus-side">
+          <article class="landscape-card">
+            <svg class="landscape" viewBox="0 0 540 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#253c35"/><stop offset="1" stop-color="#607d67"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#66836b"/><stop offset="1" stop-color="#1b342b"/></linearGradient><radialGradient id="moon"><stop stop-color="#f7e2a6" stop-opacity=".4"/><stop offset="1" stop-color="#ebd897" stop-opacity="0"/></radialGradient><g id="pine"><path d="m0 0-18 36h10l-19 29h16l-20 31H31L11 65h16L8 36h10Z" fill="currentColor"/><path d="M-2 80h4v35h-4" fill="currentColor"/></g></defs><path fill="url(#sky)" d="M0 0h540v360H0z"/><circle cx="376" cy="77" r="74" fill="url(#moon)"/><circle cx="376" cy="77" r="22" fill="#dfd4a5"/><path d="m0 172 78-72 74 64 84-103 86 108 72-46 146 67v170H0Z" fill="#385b4c"/><path d="m0 192 104-52 96 61 83-78 106 65 72-52 79 43v181H0" fill="#284c40"/><path d="M0 240q130-32 270-11t270-3v134H0" fill="url(#water)"/><path d="M316 261h113m-145 12h126m-100 13h88m-155 16h148m-91 13h56" stroke="#a8b696" stroke-opacity=".25" stroke-width="2"/><g color="#1d3d30"><use href="#pine" transform="translate(60 125) scale(1.1)"/><use href="#pine" transform="translate(20 162) scale(.8)"/><use href="#pine" transform="translate(104 177) scale(.65)"/><use href="#pine" transform="translate(482 136) scale(1.1)"/><use href="#pine" transform="translate(526 101) scale(1.5)"/></g><path d="M0 291q73-21 154 27l-37 42H0m423 0q28-61 117-71v71" fill="#132b21"/><g color="#10281e"><use href="#pine" transform="translate(15 149) scale(1.7)"/><use href="#pine" transform="translate(511 184) scale(1.55)"/></g><path d="M0 360h540" stroke="#17201c"/></svg>
+            <div class="landscape-caption"><span class="eyebrow">在声音里，找到宁静</span><h3>一隅山林，一盏心灯。</h3><p>不必去远方，此刻就能抵达。</p></div><span class="scene-label"><i></i>静谧山居</span>
+          </article>
+          <article class="card quick-sound"><div class="card-heading"><h2><svg><use href="#i-sound"/></svg>为专注铺一层声音</h2><button id="open-sound" class="text-button">调音台 ↗</button></div><div class="preset-tiles"><button data-quick-preset="rain" class="preset-tile selected"><svg><use href="#i-rain"/></svg><span>深夜雨屋</span><small>雨落，心静</small></button><button data-quick-preset="fire" class="preset-tile"><svg><use href="#i-fire"/></svg><span>壁炉深读</span><small>暖意，入书</small></button><button data-quick-preset="alpha" class="preset-tile"><svg><use href="#i-headphones"/></svg><span>阿尔法松弛</span><small>舒缓，留白</small></button></div><div class="sound-note"><span id="quick-sound-status"><i class="live-dot"></i>声景待开启</span><span>戴上耳机，沉浸更深</span></div></article>
+          <article class="quote-card"><span>“</span><div><p>不是每一天都要光芒万丈，<br>能安静地生长，就很好。</p><small>给正在努力的你</small></div><svg><use href="#i-leaf"/></svg></article>
+        </aside>
+      </div>
+      <div class="bottom-grid"><article class="card today-card"><div class="card-heading"><h2>今日的小小积累</h2><span class="muted">每一分钟，都算数</span></div><div class="today-metrics"><div><span class="metric-icon sage"><svg><use href="#i-clock"/></svg></span><div><strong id="home-minutes">0<small>分钟</small></strong><span>今日专注</span></div></div><div><span class="metric-icon amber"><svg><use href="#i-check"/></svg></span><div><strong id="home-tasks">0<small>/ 3</small></strong><span>已完成任务</span></div></div><div><span class="metric-icon blue"><svg><use href="#i-fire"/></svg></span><div><strong id="home-streak">0<small>天</small></strong><span>连续积累</span></div></div></div><div id="goal-progress-wrap" class="goal-progress-wrap"><div class="goal-head"><span id="goal-progress-text">今日目标 0 / 120 分钟 (0%)</span><label class="goal-editor">目标 <input id="goal-input" type="number" min="15" max="720" step="5" value="120" aria-label="每日专注目标分钟"> 分钟</label></div><div class="goal-track"><i id="goal-progress-fill"></i></div></div></article><article class="card gentle-card"><div><span class="eyebrow">积少成多，自有回响</span><h3>看看你走过的每一步。</h3><p>把努力变成看得见的足迹。</p><button id="open-tracker" class="text-button">查看我的进度 <svg><use href="#i-arrow"/></svg></button></div><div class="mini-heatmap" id="mini-heatmap" aria-hidden="true"></div></article></div>
+    </section>
+
+    <section id="lab-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+      <article class="card spectrum-card"><div class="card-heading"><div><h2><svg><use href="#i-sound"/></svg>此刻的声音</h2><p class="muted">四种自然声，调成属于你的安静。</p></div><button id="master-mute" class="secondary-button" aria-pressed="false"><svg><use href="#i-volume"/></svg><span id="mute-label">开启声景</span><kbd>M</kbd></button></div><div class="spectrum-wrap"><canvas id="sound-canvas" aria-label="实时声景波形"></canvas><span id="audio-status" class="spectrum-label">等待声音唤醒这片山林</span></div><div class="audio-meta"><span><i class="live-dot"></i>本机实时合成</span><span>无音频文件 · 无网络请求 · 无循环接缝</span></div></article>
+      <div class="sound-grid" id="channel-grid"></div>
+      <article class="card sound-presets"><div><h2>选一个角落，安放注意力。</h2><p class="muted">从预设开始，也可以自由调整。</p></div><div class="preset-buttons"><button data-preset-name="rain" class="secondary-button selected"><svg><use href="#i-rain"/></svg>深夜雨屋</button><button data-preset-name="fire" class="secondary-button"><svg><use href="#i-fire"/></svg>壁炉深读</button><button data-preset-name="alpha" class="secondary-button"><svg><use href="#i-headphones"/></svg>阿尔法松弛</button></div></article>
+      <p class="quiet-note"><svg><use href="#i-headphones"/></svg>双耳节拍建议佩戴立体声耳机；以舒适音量聆听，跟随自己的节奏。</p>
+    </section>
+
+    <section id="lab-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+      <div class="stats-grid"><article class="card stat-card"><span>累计专注</span><strong id="stat-total">0<small>分钟</small></strong><span class="sage-text">时间会记住你的努力</span></article><article class="card stat-card"><span>今日专注</span><strong id="stat-today">0<small>分钟</small></strong><span>每次开始都值得记录</span></article><article class="card stat-card"><span>连续积累</span><strong id="stat-streak">0<small>天</small></strong><span class="amber-text">保持自己的节奏</span></article><article class="card stat-card"><span>专注记录</span><strong id="stat-count">0<small>次</small></strong><span>完整投入，也记录途中</span></article></div>
+      <article class="card heatmap-card"><div class="card-heading"><h2><svg><use href="#i-chart"/></svg>让坚持，慢慢长成一片绿</h2><span class="muted">最近 90 天</span></div><div class="heatmap-scroll"><canvas id="heatmap-canvas" role="img" aria-label="最近90天每日专注热力图"></canvas></div><div class="heatmap-footer"><span id="heatmap-caption">每一个亮起的方格，都是认真生活的证据。</span><span class="heatmap-legend">少<i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i>多</span></div></article>
+      <article class="card weekly-card"><div class="card-heading"><h2><svg><use href="#i-chart"/></svg>近 7 天分学科专注分布</h2><span class="muted">按科目堆叠统计</span></div><div class="weekly-wrap"><canvas id="weekly-canvas" role="img" aria-label="近7天分学科专注柱状图"></canvas></div><div id="weekly-legend" class="weekly-legend"></div></article>
+      <div class="tracker-grid"><article class="card task-card"><div class="card-heading"><h2>今日任务</h2><span id="task-count" class="status-pill">0 / 0</span></div><form id="task-form"><input id="task-input" maxlength="120" placeholder="写下下一件想完成的小事…" aria-label="新任务" required><button class="add-button" type="submit" aria-label="添加任务">＋</button></form><ul id="task-list" class="task-list"></ul><p class="muted small-text">选中一个任务，带它进入下一轮专注。</p></article><article class="card subject-card"><div class="card-heading"><h2>时间，花在了热爱上</h2><span class="muted">全部记录</span></div><div id="subject-breakdown"></div><div class="session-history"><h3>最近的专注</h3><div id="recent-sessions"></div></div></article></div>
+      <article class="card export-card"><div class="card-heading"><div><h2><svg><use href="#i-copy"/></svg>把今日，收进你的知识库</h2><p class="muted">为 Obsidian 准备的每日笔记，保留每一步的痕迹。</p></div><div class="export-actions"><button id="export-json" class="secondary-button" type="button">导出 JSON 备份</button><button id="import-json" class="secondary-button" type="button">导入 JSON</button><input id="import-json-file" type="file" accept=".json,application/json" hidden><button id="copy-markdown" class="secondary-button" type="button">复制 Markdown</button><button id="download-markdown" class="primary-button" type="button">下载 .md <span>↓</span></button></div></div><pre id="markdown-preview" tabindex="0" aria-label="Obsidian 每日笔记预览"></pre><span id="demo-notice" class="muted small-text">含示例记录，帮助你了解进度舱；可一键清除。</span><button id="clear-demo" class="text-button">清除示例数据</button></article>
+    </section>
+    <footer><span><svg><use href="#i-leaf"/></svg>留一片安静，给认真生活的自己。</span><span class="footer-shortcuts"><kbd>1</kbd>–<kbd>3</kbd> 切换舱室 <b>·</b> <kbd>Space</kbd> 开始 / 暂停 <b>·</b> <kbd>M</kbd> 声景 <b>·</b> <kbd>Z</kbd> 禅模式 <b>·</b> <kbd>R</kbd> 重置</span><span>数据只留在你的设备上 <i class="live-dot"></i></span></footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1216">
+  <meta name="description" content="离线交互式傅里叶、频谱、滤波器与采样实验室">
+  <title>SignalForge · 傅里叶与数字信号交互工坊</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="src/dsp/fft.js"></script>
+  <script defer src="src/dsp/windows.js"></script>
+  <script defer src="src/dsp/filters.js"></script>
+  <script defer src="src/dsp/sampling.js"></script>
+  <script defer src="src/ui/canvasUtils.js"></script>
+  <script defer src="src/labs/epicycleLab.js"></script>
+  <script defer src="src/labs/spectrumLab.js"></script>
+  <script defer src="src/labs/filterLab.js"></script>
+  <script defer src="src/labs/aliasingLab.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <a class="portal-link" href="../RayStudioHub/index.html">← 工坊总门户</a>
+      <span class="system-status"><i></i> 本地运行 <span class="divider">/</span> 100% 离线</span>
+    </header>
+    <section class="hero" aria-labelledby="site-title">
+      <div><div class="eyebrow">交互科学系列 <span>／</span> 实验站 004</div><h1 id="site-title">Signal<span>Forge</span><span class="title-dot">.</span></h1><p>傅里叶与数字信号交互工坊 <span class="hero-separator">—</span> 让抽象公式，成为眼前的波形。</p></div>
+      <div class="hero-signal" aria-hidden="true"><span>⌁</span><small>从时域，到频域</small><div>∑ aₙ eⁱⁿᵗ</div></div>
+    </section>
+    <nav class="tabs" role="tablist" aria-label="选择实验舱">
+      <button id="tab-0" data-tab="0" role="tab" aria-controls="panel-0" aria-selected="true"><span class="tab-number">01</span><span>傅里叶本轮<span class="tab-sub">旋转 · 叠加 · 重建</span></span><span class="key">1</span></button>
+      <button id="tab-1" data-tab="1" role="tab" aria-controls="panel-1" aria-selected="false" tabindex="-1"><span class="tab-number">02</span><span>FFT 频谱<span class="tab-sub">加窗 · 泄漏 · 分辨</span></span><span class="key">2</span></button>
+      <button id="tab-2" data-tab="2" role="tab" aria-controls="panel-2" aria-selected="false" tabindex="-1"><span class="tab-number">03</span><span>滤波器设计<span class="tab-sub">频响 · 极点 · 稳定性</span></span><span class="key">3</span></button>
+      <button id="tab-3" data-tab="3" role="tab" aria-controls="panel-3" aria-selected="false" tabindex="-1"><span class="tab-number">04</span><span>混叠剧场<span class="tab-sub">采样 · 重建 · 幻影</span></span><span class="key">4</span></button>
+    </nav>
+    <main>
+      <div class="workbench-bar"><span><i class="live-dot"></i> 实时实验台 <small>CANVAS / DSP</small> <span id="export-status" role="status"></span></span><div class="transport"><button id="export-png" type="button">⇣ 导出 PNG</button><button id="play-toggle" aria-pressed="true">Ⅱ 暂停动画</button><button id="reset">↺ 重置实验 <kbd>R</kbd></button></div></div>
+      <section id="panel-0" data-panel="0" role="tabpanel" aria-labelledby="tab-0">
+        <div class="lab-heading"><div><span class="eyebrow">实验 01 / 复数傅里叶级数</span><h2>每一条曲线，都藏着一组旋转。</h2><p>画下轮廓，让一串不同频率的圆，把它重新画出来。</p></div><span class="formula">z(t) = ∑ cₙ eⁱⁿᵗ</span></div>
+        <div class="lab-layout">
+          <div class="visual-stack"><div class="plot-card main-plot"><div class="plot-title"><span><i class="live-dot"></i> 本轮重建</span><span class="plot-meta">256 点 / 复平面</span></div><canvas id="epicycle-canvas" aria-label="可手绘的傅里叶本轮动画">浏览器需要支持 Canvas。</canvas><div class="plot-footer"><span><b class="green">—</b> 重建轨迹 <b class="amber">●</b> 矢量终点</span><span>按住并拖动，绘制你的轮廓 ↗</span></div></div></div>
+          <aside class="control-card"><div class="section-label">信号控制 <span>01 — A</span></div><label for="contour">轮廓预设</label><select id="contour"><option value="star">✧ 五角星</option><option value="heart">♡ 爱心</option><option value="ecg">⌁ 心电 R 波</option><option value="square">□ 方块</option><option value="treble">⌘ 锯齿方结</option></select><div class="control-label"><label for="harmonics">谐波数量 N</label><output id="harmonics-value" for="harmonics">32</output></div><input id="harmonics" type="range" min="1" max="256" value="32"><div class="range-labels"><span>1 · 抽象</span><span>256 · 精确</span></div><div class="mini-note">从最大的谐波开始叠加。增加 N，观察细节如何一点点浮现。</div><div class="section-label separated">主谐波分布 <span>幅值 ↓</span></div><canvas id="harmonic-canvas" class="mini-canvas" aria-label="前十六个主谐波幅值柱状图"></canvas><div class="readout"><span>轮廓分解</span><strong id="epi-count">256 个复数系数</strong></div></aside>
+        </div>
+        <div class="insight"><span class="insight-icon">∿</span><div><strong>复杂，来自简单的叠加。</strong><p>每一个圆代表一个复数频率分量：半径是幅值，起始角是相位，转速是频率。正负频率沿相反方向旋转，所有矢量的终点共同描出轮廓。</p></div><span class="insight-index">观察笔记 / 01</span></div>
+      </section>
+      <section id="panel-1" data-panel="1" role="tabpanel" aria-labelledby="tab-1" hidden>
+        <div class="lab-heading"><div><span class="eyebrow">实验 02 / 快速傅里叶变换</span><h2>看见频率，也看见窗口的代价。</h2><p>把频率移出整数频点，观察能量如何泄漏到相邻频率。</p></div><span class="formula">X[k] = ∑ x[n] e⁻ⁱ²πᵏⁿ/ᴺ</span></div>
+        <div class="lab-layout"><div class="visual-stack"><div class="plot-card"><div class="plot-title"><span>加窗后的时域波形</span><span class="plot-meta">fₛ = 1024 Hz / N = 1024</span></div><canvas id="spectrum-time" class="short-canvas" aria-label="加窗信号时域波形"></canvas></div><div class="plot-card"><div class="plot-title"><span>频谱分析</span><span class="legend"><b class="green">—</b> 所选窗 <b class="amber">—</b> 矩形窗</span></div><canvas id="spectrum-canvas" class="medium-canvas" aria-label="分贝频谱对比"></canvas><div class="plot-footer" id="window-info"></div></div></div>
+          <aside class="control-card"><div class="section-label">双音合成器 <span>02 — A</span></div><div class="control-label"><label for="f1">频率 f₁</label><output id="f1-value"></output></div><input id="f1" type="range" min="4" max="480" step="0.5" value="64.5"><div class="control-label"><label for="a1">幅值 A₁</label><output id="a1-value"></output></div><input id="a1" type="range" min="0" max="1" step="0.05" value="1"><div class="control-label"><label for="f2">频率 f₂</label><output id="f2-value"></output></div><input id="f2" type="range" min="4" max="480" step="0.5" value="71"><div class="control-label"><label for="a2">幅值 A₂</label><output id="a2-value"></output></div><input id="a2" type="range" min="0" max="1" step="0.05" value="0.45"><div class="control-label"><label for="snr">信噪比 SNR</label><output id="snr-value"></output></div><input id="snr" type="range" min="0" max="100" value="60"><label for="window">窗函数</label><select id="window"><option value="rect">Rect · 矩形窗</option><option value="hann" selected>Hann · 汉宁窗</option><option value="hamming">Hamming · 海明窗</option><option value="blackman">Blackman · 布莱克曼窗</option></select><label class="check-label"><input id="compare" type="checkbox" checked> 双窗同屏对照（矩形窗参考）</label><button id="audio-toggle" class="accent-button">▷ 试听双音</button><p id="audio-status" class="mini-note" role="status">低音量双音试听，点击后启用本地音频。</p></aside></div>
+        <div class="insight"><span class="insight-icon">∿</span><div><strong>压低旁瓣，也会拓宽主瓣。</strong><p>试试 f₁ = 64.5 Hz 的非整周期信号，再让 f₂ 靠近它。Blackman 能压低泄漏，却可能把相邻双峰合为一峰。标注的主瓣宽度和旁瓣值为孤立单音的典型近似。</p></div><span class="insight-index">观察笔记 / 02</span></div>
+      </section>
+      <section id="panel-2" data-panel="2" role="tabpanel" aria-labelledby="tab-2" hidden>
+        <div class="lab-heading"><div><span class="eyebrow">实验 03 / 二阶 IIR 系统</span><h2>塑造频率，移动极点。</h2><p>一组系数，连接频域、Z 平面和时域里的三种视角。</p></div><span class="formula">H(z) = B(z) / A(z)</span></div>
+        <div class="lab-layout"><div class="visual-stack"><div class="split-plots"><div class="plot-card"><div class="plot-title"><span>波特图</span><span class="plot-meta">幅值 / 相位</span></div><canvas id="bode-canvas" class="medium-canvas" aria-label="滤波器幅频与相频响应"></canvas></div><div class="plot-card"><div class="plot-title"><span>极点与零点</span><span class="plot-meta">|z| = 1</span></div><canvas id="z-canvas" class="medium-canvas" aria-label="Z 平面单位圆、零点与极点"></canvas></div></div><div class="plot-card"><div class="plot-title"><span>滤波前后对照</span><span class="legend"><b class="amber">—</b> 输入 <b class="green">—</b> 输出</span></div><canvas id="filter-time" class="short-canvas" aria-label="滤波前后时域波形"></canvas></div></div><aside class="control-card"><div class="section-label">滤波器参数 <span>03 — A</span></div><label for="filter-type">响应类型</label><select id="filter-type"><option value="lowpass">Lowpass · 低通</option><option value="highpass">Highpass · 高通</option><option value="bandpass">Bandpass · 带通</option><option value="notch">Notch · 陷波</option></select><div class="control-label"><label for="fc">截止 / 中心频率 f꜀</label><output id="fc-value"></output></div><input id="fc" type="range" min="10" max="1000" value="160"><div class="range-labels"><span>10 Hz</span><span>1000 Hz</span></div><div class="control-label"><label for="q">品质因数 Q</label><output id="q-value"></output></div><input id="q" type="range" min="0.1" max="15" step="0.001" value="0.707"><label for="test-signal">测试信号</label><select id="test-signal"><option value="square">32 Hz 方波</option><option value="multi">40 + 260 + 700 Hz 多音</option></select><div class="stability" id="stability" role="status"></div><div class="mini-note">RBJ Audio EQ 二阶结构<br>采样率 2048 Hz · a₀ = 1<br>直接 II 转置型 · 零初始状态</div></aside></div>
+        <div class="insight"><span class="insight-icon">×</span><div><strong>极点越靠近单位圆，共振越明显。</strong><p>增大 Q，留意截止频率附近的峰值和时域振铃。全部极点严格位于单位圆内时，因果滤波器稳定；零点则抑制对应频率。</p></div><span class="insight-index">观察笔记 / 03</span></div>
+      </section>
+      <section id="panel-3" data-panel="3" role="tabpanel" aria-labelledby="tab-3" hidden>
+        <div class="lab-heading"><div><span class="eyebrow">实验 04 / 香农采样定理</span><h2>同一组采样点，另一个频率的幻影。</h2><p>降低采样率，看看原本的高频信号如何变成一条低频波。</p></div><span class="formula">fₛ ≥ 2 fₘₐₓ</span></div>
+        <div class="lab-layout"><div class="visual-stack"><div class="plot-card main-plot"><div class="plot-title"><span>采样与理想重建</span><span class="plot-meta">Whittaker–Shannon</span></div><canvas id="alias-canvas" aria-label="原始正弦、离散采样点与 sinc 重建曲线"></canvas><div class="plot-footer legend"><span><b class="muted">┄</b> 原始信号 <b class="amber">●</b> 采样点 <b class="green">—</b> sinc 重建</span></div></div><div id="alias-warning" class="alias-alert" role="status"></div></div><aside class="control-card"><div class="section-label">采样参数 <span>04 — A</span></div><div class="control-label"><label for="signal-f">信号频率 f</label><output id="signal-f-value"></output></div><input id="signal-f" type="range" min="1" max="40" step="0.5" value="18"><div class="control-label"><label for="sample-fs">采样率 fₛ</label><output id="sample-fs-value"></output></div><input id="sample-fs" type="range" min="4" max="120" step="1" value="24"><button id="alias-preset" class="preset-button">↗ 经典混叠：18 Hz / 24 Hz</button><div class="metric"><span>观测到的等效频率</span><strong id="alias-freq">6.0 Hz</strong></div><div class="readout"><span>奈奎斯特频率</span><strong id="nyquist-value">12.0 Hz</strong></div><p class="mini-note">重建采用未加窗的 sinc 求和，显示区两侧各保留 3 秒样本。有限采样仍会带来少量截断误差。</p></aside></div>
+        <div class="insight"><span class="insight-icon">⋮</span><div><strong>采样点无法分辨所有穿过它们的波。</strong><p>18 Hz 信号以 24 Hz 采样时，观测到 6 Hz 的混叠分量；其相位可能翻转。严格恢复一般需要 fₛ &gt; 2f，临界等号对某些初相位存在退化。</p></div><span class="insight-index">观察笔记 / 04</span></div>
+      </section>
+    </main>
+    <footer><span><span class="footer-brand">SF /</span> SignalForge <span class="footer-dot">·</span> 在浏览器里，锻造信号的直觉。</span><span class="shortcuts"><kbd>1</kbd>–<kbd>4</kbd> 切换实验 <kbd>Space</kbd> 播放 / 暂停 <kbd>R</kbd> 重置</span></footer>
+  </div>
+</body>
+</html>

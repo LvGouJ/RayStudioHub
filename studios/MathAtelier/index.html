@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="离线数理交互画室 v3.0。探索五个数学专题，挑战考研直觉快测，导出画布 PNG。">
+  <title>MathAtelier v3.0 · 数理交互画室</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="src/math/linalg.js"></script>
+  <script defer src="src/math/calculus.js"></script>
+  <script defer src="src/math/probability.js"></script>
+  <script defer src="src/math/fourier.js"></script>
+  <script defer src="src/math/ode.js"></script>
+  <script defer src="src/math/quiz.js"></script>
+  <script defer src="src/ui/canvasUtils.js"></script>
+  <script defer src="src/labs/linalgLab.js"></script>
+  <script defer src="src/labs/calculusLab.js"></script>
+  <script defer src="src/labs/probabilityLab.js"></script>
+  <script defer src="src/labs/fourierLab.js"></script>
+  <script defer src="src/labs/odeLab.js"></script>
+  <script defer src="src/labs/quizLab.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-name">Math<span>Atelier</span></span>
+      </div>
+      <div class="header-tools">
+        <a class="portal-link" href="../RayStudioHub/index.html">← 工坊总门户</a>
+        <span class="offline-status"><span aria-hidden="true"></span> 离线工作台</span>
+        <div class="export-tools">
+          <button id="export-canvas" class="export-button" type="button">导出画布 PNG</button>
+          <span id="export-status" class="export-status" role="status"></span>
+        </div>
+        <details class="shortcuts">
+          <summary><span aria-hidden="true">⌨</span> 快捷键</summary>
+          <ul>
+            <li><kbd>1</kbd> 至 <kbd>6</kbd><span>切换实验</span></li>
+            <li><kbd>Space</kbd><span>播放 / 暂停</span></li>
+            <li><kbd>R</kbd><span>重置当前实验</span></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main class="workspace">
+    <div class="workspace-intro">
+      <div>
+        <p class="eyebrow">数学可视化</p>
+        <h1>数理交互画室<span>.</span></h1>
+      </div>
+      <p class="intro-note">拖动图形、调整参数、运行模拟，<br>观察公式如何改变图形与数据。</p>
+    </div>
+    <nav class="lab-nav" aria-label="切换实验">
+      <div class="lab-tabs" role="tablist" aria-label="六个数学实验">
+        <button id="tab-linalg" class="lab-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-linalg" data-lab="linalg">
+          <span class="tab-symbol" aria-hidden="true">↗</span><span class="tab-copy"><strong>线性代数</strong><small>矩阵变换与 SVD</small></span><kbd aria-hidden="true">1</kbd>
+        </button>
+        <button id="tab-calculus" class="lab-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-calculus" data-lab="calculus" tabindex="-1">
+          <span class="tab-symbol" aria-hidden="true">∫</span><span class="tab-copy"><strong>微积分</strong><small>泰勒展开与梯度下降</small></span><kbd aria-hidden="true">2</kbd>
+        </button>
+        <button id="tab-probability" class="lab-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-probability" data-lab="probability" tabindex="-1">
+          <span class="tab-symbol" aria-hidden="true">σ</span><span class="tab-copy"><strong>概率统计</strong><small>中心极限定理与贝叶斯</small></span><kbd aria-hidden="true">3</kbd>
+        </button>
+        <button id="tab-fourier" class="lab-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-fourier" data-lab="fourier" tabindex="-1">
+          <span class="tab-symbol" aria-hidden="true">∿</span><span class="tab-copy"><strong>傅里叶分析</strong><small>经典波形与手绘重建</small></span><kbd aria-hidden="true">4</kbd>
+        </button>
+        <button id="tab-ode" class="lab-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-ode" data-lab="ode" tabindex="-1">
+          <span class="tab-symbol" aria-hidden="true">ẋ</span><span class="tab-copy"><strong>微分方程</strong><small>相平面与分岔</small></span><kbd aria-hidden="true">5</kbd>
+        </button>
+        <button id="tab-quiz" class="lab-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-quiz" data-lab="quiz" tabindex="-1">
+          <span class="tab-symbol" aria-hidden="true">?</span><span class="tab-copy"><strong>直觉快测</strong><small>考研五科挑战</small></span><kbd aria-hidden="true">6</kbd>
+        </button>
+      </div>
+    </nav>
+    <div id="laboratories"></div>
+    <noscript>请启用 JavaScript 后再打开数理交互画室。</noscript>
+  </main>
+  <footer class="app-footer"><span>MathAtelier v3.0 · 数理交互画室</span><span>数据和计算均在本地浏览器中处理</span></footer>
+</body>
+</html>

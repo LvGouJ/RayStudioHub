@@ -1,0 +1,8 @@
+{
+  "name": "raystudiohub",
+  "version": "3.0.0",
+  "description": "RayStudioHub 离线工坊原生壳",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

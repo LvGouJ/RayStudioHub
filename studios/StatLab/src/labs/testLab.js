@@ -1,0 +1,12 @@
+(function (root) {
+'use strict';
+const S = root.StatLab = root.StatLab || {};
+
+function mount(el){const U=S.canvasUtils,T=S.tests,s=U.scope(el),v=id=>s.id(id).value;let report='';const presets={t:'12, 14, 15, 13, 16, 14\n9, 11, 10, 12, 8, 11',paired:'12, 14, 15, 13, 16, 14\n10, 11, 14, 11, 12, 13',anova:'8, 9, 6, 7, 10\n11, 12, 10, 14, 13\n15, 16, 14, 18, 17',chi2:'30, 20\n15, 35'};
+function calculate(){try{const groups=v('data-input').trim().split(/\n/).filter(x=>x.trim()).map(r=>r.trim().split(/[,，;；\s]+/).map(Number)),k=v('test-kind');if(k!=='anova'&&k!=='chi2'&&groups.length!==2)throw Error('此检验需要两行数据');const r=k==='anova'?T.oneWayAnova(groups):k==='chi2'?T.chiSquareTest(groups):k==='paired'?T.pairedTTest(...groups):T.twoSampleTTest(...groups,{equalVar:v('variance')==='pooled'});report=T.formatApaReport(k,r);s.id('apa-report').textContent=report;s.id('test-note').textContent=k==='chi2'?(r.expected.some(row=>row.some(x=>x<5))?'部分期望频数 < 5，渐近卡方近似可能不可靠。':'期望频数均 ≥ 5；观察须相互独立。'):k==='paired'?'配对差值应近似正态；每行顺序须对应同一对象。':'观察须独立；检查正态性及异常值。Student / ANOVA 还要求方差齐性。';const n=T.requiredSampleSize({effectSize:+v('effect'),targetPower:.8});s.id('power-result').textContent=`80% 功效约需每组 ${n} 人 · 当前每组 ${v('power-n')} 人：${(100*T.computePower({effectSize:+v('effect'),nPerGroup:+v('power-n')})).toFixed(1)}%`;}catch(e){s.id('apa-report').textContent=e.message;report='';}}
+calculate();const plot=U.mount(s.id('power-canvas'),(c,w,h)=>{const {X,Y}=U.frame(c,w,h,2,200,0,1,'每组样本量 n','功效 1 − β');U.line(c,[{x:2,y:.8},{x:200,y:.8}],X,Y,U.colors.red);const d=+v('effect');U.line(c,Array.from({length:199},(_,i)=>({x:i+2,y:T.computePower({effectSize:d,nPerGroup:i+2})})),X,Y);U.dot(c,X(+v('power-n')),Y(T.computePower({effectSize:d,nPerGroup:+v('power-n')})),5);});s.on(el,'input',()=>{calculate();plot.redraw();});s.on(s.id('test-kind'),'change',()=>{s.id('data-input').value=presets[v('test-kind')];calculate();});s.on(s.id('test-preset'),'click',()=>{s.id('data-input').value=presets[v('test-kind')];calculate();});s.on(s.id('copy-report'),'click',async()=>{if(!report)return;try{if(!root.navigator?.clipboard?.writeText)throw Error();await root.navigator.clipboard.writeText(report);s.id('copy-status').textContent='已复制';}catch{const area=s.id('copy-buffer');area.value=report;area.hidden=false;area.select();s.id('copy-status').textContent='请按 Ctrl+C 复制选中的报告';}});return {redraw:()=>plot.redraw(),destroy(){s.destroy();plot.destroy();}};}
+const api={mount};
+
+S.testLab = api;
+if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(globalThis);

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>SciFigLab v2.5 · 科研配色与出版级图表诊断工坊</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="src/color/colorScience.js"></script>
+  <script defer src="src/color/palettes.js"></script>
+  <script defer src="src/specs/journals.js"></script>
+  <script defer src="src/specs/auditCases.js"></script>
+  <script defer src="src/ui/canvasUtils.js"></script>
+  <script defer src="src/labs/layoutLab.js"></script>
+  <script defer src="src/labs/paletteLab.js"></script>
+  <script defer src="src/labs/auditLab.js"></script>
+  <script defer src="src/labs/inspectorLab.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div>
+      <span class="eyebrow">SCIENTIFIC FIGURE PROOFING · OFFLINE DRAFTING BOARD</span>
+      <h1>SciFigLab</h1>
+      <p>科研配色与出版级图表诊断工坊</p>
+    </div>
+    <div class="mast-links">
+      <a class="portal-link" href="../RayStudioHub/index.html">← 工坊总门户</a>
+      <span class="badge">● 纸面校样 · 本地离线</span>
+    </div>
+  </header>
+  <main>
+    <nav aria-label="工坊模块" role="tablist">
+      <button id="tab-1" role="tab" aria-controls="lab-1" aria-selected="true"><span>01</span> 版面与字号标尺</button>
+      <button id="tab-2" role="tab" aria-controls="lab-2" aria-selected="false" tabindex="-1"><span>02</span> 色盲安全与 ΔE₀₀</button>
+      <button id="tab-3" role="tab" aria-controls="lab-3" aria-selected="false" tabindex="-1"><span>03</span> 图表避坑体检台</button>
+      <button id="tab-4" role="tab" aria-controls="lab-4" aria-selected="false" tabindex="-1"><span>04</span> 本地论文图校样</button>
+    </nav>
+    <section id="lab-1" role="tabpanel" aria-labelledby="tab-1"></section>
+    <section id="lab-2" role="tabpanel" aria-labelledby="tab-2" hidden></section>
+    <section id="lab-3" role="tabpanel" aria-labelledby="tab-3" hidden></section>
+    <section id="lab-4" role="tabpanel" aria-labelledby="tab-4" hidden></section>
+    <noscript>请启用 JavaScript 后重新打开本页。</noscript>
+    <footer>
+      <span>数据、图像处理与色差计算全部在本地浏览器完成</span>
+      <span><kbd>1–4</kbd> 切换工坊 · <kbd>Space</kbd> 切换对照 / 播放 · <kbd>R</kbd> 重置</span>
+    </footer>
+  </main>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

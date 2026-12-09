@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProsodyStudio · 美音韵律与声学工作台</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="src/audio/dsp.js"></script>
+  <script defer src="src/audio/formants.js"></script>
+  <script defer src="src/linguistics/corpus.js"></script>
+  <script defer src="src/linguistics/prosody.js"></script>
+  <script defer src="src/linguistics/deck.js"></script>
+  <script defer src="src/ui/canvasUtils.js"></script>
+  <script defer src="src/labs/vowelLab.js"></script>
+  <script defer src="src/labs/connectedLab.js"></script>
+  <script defer src="src/labs/mirrorLab.js"></script>
+  <script defer src="src/labs/deckLab.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <header class="mast"><div><a class="portal-link" href="../RayStudioHub/index.html">← 工坊总门户</a><span class="eyebrow">GENERAL AMERICAN / OFFLINE STUDIO</span><h1>ProsodyStudio</h1><p>美音韵律与声学工作台</p></div><span class="badge">● 本地工作台</span></header>
+  <main>
+    <nav aria-label="实验室" role="tablist">
+      <button id="tab-1" role="tab" aria-controls="lab-1"><span>01</span> 元音四边图</button>
+      <button id="tab-2" role="tab" aria-controls="lab-2"><span>02</span> 连读与意群</button>
+      <button id="tab-3" role="tab" aria-controls="lab-3"><span>03</span> 实时韵律镜</button>
+      <button id="tab-4" role="tab" aria-controls="lab-4"><span>04</span> 复习卡</button>
+    </nav>
+    <section id="lab-1" role="tabpanel" aria-labelledby="tab-1"></section>
+    <section id="lab-2" role="tabpanel" aria-labelledby="tab-2" hidden></section>
+    <section id="lab-3" role="tabpanel" aria-labelledby="tab-3" hidden></section>
+    <section id="lab-4" role="tabpanel" aria-labelledby="tab-4" hidden></section>
+    <noscript>请启用 JavaScript 后重新打开本页。</noscript>
+    <footer><span>通用美音 · 发音可有多种自然实现</span><span><kbd>1–4</kbd> 切换 <kbd>Space</kbd> 播放／暂停 <kbd>R</kbd> 重置当前练习</span></footer>
+  </main>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "entry",
+  "version": "3.0.0",
+  "description": "RayStudioHub Stage entry",
+  "main": "",
+  "author": "LvGouJ",
+  "license": "MIT",
+  "dependencies": {}
+}
